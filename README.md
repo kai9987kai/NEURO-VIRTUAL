@@ -85,3 +85,9 @@ python scripts/export_tables.py --stage-dir results/primary
 python scripts/generate_plots.py --report results/primary/summary_report.json --out-dir results/plots
 python scripts/build_dashboard.py --report results/primary/summary_report.json --out dashboard/index.html
 ```
+
+### 8. High-Power Confirmation Suite (`n = 20` Paired Seeds) & Live Browser Observatory Server
+```powershell
+python scripts/run_confirmation_n20.py
+python scripts/serve_observatory.py
+```
