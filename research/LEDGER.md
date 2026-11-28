@@ -48,3 +48,8 @@ Append-only research log tracking environment inspection, preregistration, datas
 | `E8` | Mode C 8-condition matched cognitive integration (`T1`, `T2`, `T3`) + causal severing + delay/noise ablations | **Completed** | $n=5$ seeds; `C4..C8` outperform `C1`/`C2` on `T2` spatial blackout integration; causal drop $\Delta R^2 = +1.28$ on severing. |
 | `E9` | Active Antigravity event-batch supervision, executable validation & immutable checkpoint rollback | **Completed** | `40` events genuinely reviewed by Antigravity; `interventions.jsonl` & rollback verified. |
 | `E10` | Optional GPL-3.0 *C. elegans* NemaNode (`Witvliet et al., 2021`) import | **Optional / Not-Started** | Excluded by default to keep repository artifacts cleanly MIT/CC-BY-4.0 licensed. |
+
+
+## Entry 007 — Live Showcase & High-Power Confirmation Run (`confirmation_n20`, `seeds=[1001..1020]`)
+- **Timestamp:** `2026-11-28T09:03:25Z`
+- **Outcome:** Executed `scripts/run_confirmation_n20.py` (`405.78 s`, $n = 20$ paired seeds). `DifferentiableAttentionVM` raised unseen-program step-exact accuracy to `20.59%` (`15.40%` final-state exactness). On `T2_spatial_path_integration`, `C5` ($p_{\text{Holm}} = 9.92 \times 10^{-7}$), `C6` ($p_{\text{Holm}} = 9.92 \times 10^{-7}$), and internalized `C7` ($p_{\text{Holm}} = 6.34 \times 10^{-5}$) all passed strict 15-comparison Holm–Bonferroni $\alpha = 0.05$ against the larger `11,606`-parameter `C2_matched_monolith`. Rebuilt `dashboard/index.html` with live trace & `n = 20` panel.

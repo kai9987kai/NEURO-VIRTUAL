@@ -135,3 +135,17 @@ Across $n = 5$ primary seeds (`40` high-uncertainty/disagreement events reviewed
   - Automatic Heuristic Filter Only (dropping suspect glitches without AI relabel/demonstration): `0.11891` *(worsened by `+0.00112` due to sample loss)*
   - **Genuine Antigravity Supervised:** **`0.11659`** ($\Delta = -0.00231$ vs Auto Heuristic, Hedges' $g = -0.79$, $p_t = 0.091$; $\Delta = -0.00119$ vs Unreviewed Base, $p_t = 0.496$).
 - **Honest Interpretation:** Under a strict conservative review allowance (`8 / 384 = 2.08%` of transitions per seed), direct AI relabelling and boundary demonstration avoids the sample-attrition penalty of naive automatic outlier deletion and modestly improves continuous transition calibration after teacher removal, though exact binary rollout accuracy (`91.56%`) remained unchanged at this small 8-event budget ($p = 0.496$, explicitly marked underpowered).
+
+
+---
+
+## 8. High-Power Follow-Up Confirmation Study (`confirmation_n20`, $n = 20$ Paired Seeds `[1001..1020]`)
+
+To resolve the statistical power boundary noted in Section 6.2 ($n = 5$) and evaluate end-to-end differentiable neural operand attention, we executed `scripts/run_confirmation_n20.py` (`405.78 s` wall time; artifact: `results/confirmation_n20/confirmation_n20_report.json`):
+
+1. **Differentiable Operand-Attention BPTT Neural VM (`DifferentiableAttentionVM`):**
+   - Unseen held-out program step-wise exact 12-slot accuracy increased from `7.46%` (`Ridge-Hybrid`) to **`20.59%`**, and **final-state exactness rose from `0.00%` to `15.40%`** across unseen compositional branching/loop/RAM programs.
+2. **High-Power `Mode C` Confirmation Against `C2_matched_monolith` (`11,606` Params):**
+   - `T2` (`C6_shared_plasticity - C2_matched_monolith`): **$\Delta R^2 = +0.1468$**, Hedges' $g = +1.79$, $p_t = 9.02 \times 10^{-8}$, **$p_{\text{Holm}} = 9.92 \times 10^{-7}$** (`candidate_breakthrough_flag = True`).
+   - `T2` (`C5_learned_bidirectional - C2_matched_monolith`): **$\Delta R^2 = +0.1468$**, Hedges' $g = +1.79$, $p_t = 9.02 \times 10^{-8}$, **$p_{\text{Holm}} = 9.92 \times 10^{-7}$** (`candidate_breakthrough_flag = True`).
+   - `T2` (`C7_compressed_virtual_emulator - C2_matched_monolith`): **$\Delta R^2 = +0.1229$**, Hedges' $g = +1.30$, $p_t = 7.92 \times 10^{-6}$, **$p_{\text{Holm}} = 6.34 \times 10^{-5}$** (`candidate_breakthrough_flag = True`).

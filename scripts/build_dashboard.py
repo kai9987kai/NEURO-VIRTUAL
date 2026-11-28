@@ -208,11 +208,30 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <div id="panel-mode-b-sup" style="font-size:0.83rem;"></div>
     </div>
   </div>
+
+  <div class="card" id="card-confirmation" style="display:none;">
+    <h2>Follow-Up Confirmation Study (n = 20 Paired Seeds) &amp; Differentiable Operand-Attention VM</h2>
+    <div class="grid-2">
+      <div>
+        <div id="conf-summary" style="font-size:0.84rem;margin-bottom:0.6rem;"></div>
+        <div style="overflow-x:auto;">
+          <table id="table-conf-stats"></table>
+        </div>
+      </div>
+      <div>
+        <div class="kpi-lbl" style="margin-bottom:0.4rem;">Live Unseen Loop + Indirect-RAM Bytecode Trace (Oracle vs ReLU Circuit vs Learned Attention VM)</div>
+        <div style="overflow-x:auto;max-height:240px;overflow-y:auto;">
+          <table id="table-live-trace"></table>
+        </div>
+      </div>
+    </div>
+  </div>
 </main>
 
 <script>
 const REPORT = __REPORT_JSON__;
 const SUPERVISION = __SUPERVISION_JSON__;
+const CONFIRMATION = __CONFIRMATION_JSON__;
 
 document.getElementById("stage-name").textContent = `stage=${REPORT.stage}, n=${REPORT.n_replicates} independent seeds`;
 
@@ -499,21 +518,70 @@ document.getElementById("play-btn").addEventListener("click", (e) => {
 });
 
 drawTelemetry();
+
+if (CONFIRMATION && CONFIRMATION.n_replicates) {
+  document.getElementById("card-confirmation").style.display = "block";
+  const da = CONFIRMATION.differentiable_attention_nvm;
+  const pv = da.paired_vs_ridge_hybrid;
+  document.getElementById("conf-summary").innerHTML = `
+    <p><strong>Differentiable Operand-Attention BPTT Neural VM (n=${CONFIRMATION.n_replicates} seeds, ${CONFIRMATION.wall_clock_seconds}s):</strong>
+    Unseen Held-Out Program Exact Step Accuracy rose from <code>${(da.ridge_hybrid_unseen_step_acc.mean*100).toFixed(1)}%</code> (Ridge Hybrid)
+    to <strong><code>${(da.diff_attention_unseen_step_acc.mean*100).toFixed(1)}%</code></strong> (Final State Exactness: <strong><code>${(da.diff_attention_unseen_final_acc.mean*100).toFixed(1)}%</code></strong>;
+    Hedges' g = <code>${pv.hedges_g.toFixed(2)}</code>, p = <code>${pv.p_paired_t.toExponential(2)}</code>).</p>
+  `;
+  let csRows = `<tr><th>Task</th><th>Comparison (n=20)</th><th>Δ R²</th><th>Hedges' g</th><th>p (Holm)</th><th>Breakthrough</th></tr>`;
+  for (const ht of CONFIRMATION.mode_c_n20_hypothesis_tests.filter(x => x.task.includes("T2") || x.candidate_breakthrough_flag)) {
+    csRows += `<tr>
+      <td><strong>${ht.task.split("_")[0]}</strong></td>
+      <td><code>${ht.comparison}</code></td>
+      <td style="color:${ht.mean_diff >= 0 ? '#10b981' : '#f43f5e'}">${ht.mean_diff >= 0 ? '+' : ''}${ht.mean_diff.toFixed(3)}</td>
+      <td>${ht.hedges_g.toFixed(2)}</td>
+      <td><strong>${ht.p_holm_adjusted.toExponential(2)}</strong></td>
+      <td>${ht.candidate_breakthrough_flag ? '<span class="mode-pill m-ext">YES (p_Holm &lt; 0.05)</span>' : 'No'}</td>
+    </tr>`;
+  }
+  document.getElementById("table-conf-stats").innerHTML = csRows;
+
+  let trRows = `<tr><th>Tick</th><th>PC</th><th>Oracle Regs</th><th>Oracle RAM</th><th>ReLU Circuit</th><th>Learned Attn VM</th></tr>`;
+  for (const st of CONFIRMATION.live_demo_trace) {
+    trRows += `<tr>
+      <td><code>${st.t}</code></td>
+      <td><code>${st.oracle_pc}</code></td>
+      <td><code>[${st.oracle_regs.join(",")}]</code></td>
+      <td><code>[${st.oracle_ram.join(",")}]</code></td>
+      <td>${st.compiled_exact ? '✅ Exact' : '❌'}</td>
+      <td>${st.attention_vm_exact ? '✅ <code>[' + st.attention_vm_regs.join(",") + ']</code>' : '⚠️ <code>[' + st.attention_vm_regs.join(",") + ']</code>'}</td>
+    </tr>`;
+  }
+  document.getElementById("table-live-trace").innerHTML = trRows;
+}
 </script>
 </body>
 </html>
 """
 
 
-def build_dashboard(report_path: Path, out_html: Path, supervision_dir: Path | None = None) -> str:
+def build_dashboard(
+    report_path: Path,
+    out_html: Path,
+    supervision_dir: Path | None = None,
+    confirmation_path: Path | None = None,
+) -> str:
     report = json.loads(Path(report_path).read_text(encoding="utf-8"))
     sup_docs: List[Dict[str, Any]] = []
     if supervision_dir and Path(supervision_dir).exists():
         for f in sorted(Path(supervision_dir).glob("supervision_result_seed*.json")):
             sup_docs.append(json.loads(f.read_text(encoding="utf-8")))
+    conf_doc: Dict[str, Any] = {}
+    default_conf = Path(report_path).resolve().parents[1] / "confirmation_n20" / "confirmation_n20_report.json"
+    cpath = confirmation_path or default_conf
+    if cpath and Path(cpath).exists():
+        conf_doc = json.loads(Path(cpath).read_text(encoding="utf-8"))
 
-    html = HTML_TEMPLATE.replace("__REPORT_JSON__", json.dumps(report)).replace(
-        "__SUPERVISION_JSON__", json.dumps(sup_docs)
+    html = (
+        HTML_TEMPLATE.replace("__REPORT_JSON__", json.dumps(report))
+        .replace("__SUPERVISION_JSON__", json.dumps(sup_docs))
+        .replace("__CONFIRMATION_JSON__", json.dumps(conf_doc))
     )
     out_html = Path(out_html)
     out_html.parent.mkdir(parents=True, exist_ok=True)

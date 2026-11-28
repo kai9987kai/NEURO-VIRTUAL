@@ -258,11 +258,17 @@ def paired_comparison(
         hedges_g = 0.0 if abs(mean_diff) <= 1e-12 else float(np.sign(mean_diff) * 99.0)
         p_ttest = 1.0 if abs(mean_diff) <= 1e-12 else 0.0
 
-    # Exact two-sided paired sign-flip permutation test over all 2^n sign flips (exact for n <= 16)
-    signs = np.array(
-        [[1.0 if (mask >> k) & 1 else -1.0 for k in range(n)] for mask in range(1 << n)],
-        dtype=np.float64,
-    )
+    # Exact two-sided paired sign-flip permutation test for n <= 15; 50,000-flip Monte Carlo for n > 15
+    if n <= 15:
+        signs = np.array(
+            [[1.0 if (mask >> k) & 1 else -1.0 for k in range(n)] for mask in range(1 << n)],
+            dtype=np.float64,
+        )
+        min_perm_p = float(2.0 / (1 << n))
+    else:
+        perm_rng = np.random.default_rng(seed)
+        signs = perm_rng.choice([-1.0, 1.0], size=(50000, n))
+        min_perm_p = 1.0 / 50000.0
     perm_means = np.abs((signs * diff[None, :]).mean(axis=1))
     p_exact_perm = float(np.mean(perm_means >= abs(mean_diff) - 1e-15))
 
@@ -277,7 +283,7 @@ def paired_comparison(
         "hedges_g": hedges_g,
         "p_paired_t": p_ttest,
         "p_exact_sign_perm": p_exact_perm,
-        "min_possible_exact_perm_p": float(2.0 / (1 << n)),
+        "min_possible_exact_perm_p": min_perm_p,
     }
 
 

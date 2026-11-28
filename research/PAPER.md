@@ -172,3 +172,12 @@ Code architecture, compatibility verification, statistical pipelines, dashboard 
 11. Weiss, G., Goldberg, Y., & Yahav, E. (2018). On the practical computational power of finite precision RNNs for language recognition. *ACL 2018*, 740–745, arXiv:1805.04908. https://doi.org/10.18653/v1/P18-2117
 12. Winding, M., Pedigo, B. D., Barnes, C. L., et al. (2023). The connectome of an insect brain. *Science*, 379(6636), eadd9330. https://doi.org/10.1126/science.add9330
 13. Witvliet, D., Mulcahy, B., Mitchell, J. K., et al. (2021). Connectomes across development reveal principles of brain maturation. *Nature*, 596(7871), 257–261. https://doi.org/10.1038/s41586-021-03778-8
+
+
+---
+
+## Addendum: High-Power Follow-Up Confirmation ($n = 20$ Paired Seeds)
+
+Following completion of the preregistered $n = 5$ primary study, we executed the recommended $n = 20$ paired-seed confirmation (`seeds = [1001..1020]`, sealed evaluation `+9000`, `405.78 s` CPU runtime; `results/confirmation_n20/confirmation_n20_report.json`):
+1. Training an end-to-end PyTorch `DifferentiableAttentionVM` via cross-entropy/BCE gradient descent over soft-attended register/RAM operands raised unseen held-out program step-exactness from `7.46%` to **`20.59%`** and final-state exactness from `0.00%` to **`15.40%`**.
+2. Increasing statistical power to $n = 20$ confirmed that on sensory-blackout spatial path integration (`T2`), both external biological/attractor coupling (`C5_learned_bidirectional` and `C6_shared_plasticity`: $\Delta R^2 = +0.1468$, Hedges' $g = +1.79$, $p_{\text{Holm}} = 9.92 \times 10^{-7}$) and internalized compressed virtual emulation (`C7_compressed_virtual_emulator`: $\Delta R^2 = +0.1229$, Hedges' $g = +1.30$, $p_{\text{Holm}} = 6.34 \times 10^{-5}$) surpass the `43%`-larger `C2_matched_monolith` (`11,606` params) well beyond strict 15-test family-wise significance.
