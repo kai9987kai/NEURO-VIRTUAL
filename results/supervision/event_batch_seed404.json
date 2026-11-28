@@ -1,0 +1,372 @@
+{
+  "batch_id": "batch-s404-aa5327c3",
+  "seed": 404,
+  "target_system": "counter_mod8",
+  "domain_specification": "3-bit modulo-8 counter (LSB first: val = b0 + 2*b1 + 4*b2). Input=[inc, dec, rst]. If rst==1 -> 0; else (val + inc - dec) mod 8.",
+  "base_checkpoint_id": "supervision_base-s404-t0-aa5327c3ce",
+  "base_checkpoint_sha256": "aa5327c3ceb9e390888a9826bf5329a6c843015720a94af37a4887be1bccbdea",
+  "total_training_transitions": 384,
+  "selected_event_count": 8,
+  "events": [
+    {
+      "event_id": "evt-s404-00-i142",
+      "dataset_index": 142,
+      "checkpoint_id": "supervision_base-s404-t0-aa5327c3ce",
+      "checkpoint_sha256": "aa5327c3ceb9e390888a9826bf5329a6c843015720a94af37a4887be1bccbdea",
+      "observation": {
+        "state_bits_lsb_first": [
+          1,
+          1,
+          1
+        ],
+        "state_uint3": 7,
+        "input_bits_inc_dec_rst": [
+          0,
+          0,
+          0
+        ],
+        "active_command": "HOLD"
+      },
+      "noisy_logged_label": {
+        "bits_lsb_first": [
+          0,
+          1,
+          1
+        ],
+        "uint3": 6
+      },
+      "model_prediction": {
+        "continuous": [
+          0.673,
+          0.672,
+          0.985
+        ],
+        "thresholded_bits": [
+          1,
+          1,
+          1
+        ]
+      },
+      "priority_score": 0.22,
+      "uncertainty_score": 0.2236,
+      "disagreement_score": 0.0479,
+      "auto_judgement": "suspect_label_glitch",
+      "auto_rating": 0.6612
+    },
+    {
+      "event_id": "evt-s404-01-i297",
+      "dataset_index": 297,
+      "checkpoint_id": "supervision_base-s404-t0-aa5327c3ce",
+      "checkpoint_sha256": "aa5327c3ceb9e390888a9826bf5329a6c843015720a94af37a4887be1bccbdea",
+      "observation": {
+        "state_bits_lsb_first": [
+          1,
+          1,
+          1
+        ],
+        "state_uint3": 7,
+        "input_bits_inc_dec_rst": [
+          0,
+          0,
+          0
+        ],
+        "active_command": "HOLD"
+      },
+      "noisy_logged_label": {
+        "bits_lsb_first": [
+          1,
+          0,
+          1
+        ],
+        "uint3": 5
+      },
+      "model_prediction": {
+        "continuous": [
+          0.673,
+          0.672,
+          0.985
+        ],
+        "thresholded_bits": [
+          1,
+          1,
+          1
+        ]
+      },
+      "priority_score": 0.2197,
+      "uncertainty_score": 0.2236,
+      "disagreement_score": 0.0479,
+      "auto_judgement": "suspect_label_glitch",
+      "auto_rating": 0.662
+    },
+    {
+      "event_id": "evt-s404-02-i137",
+      "dataset_index": 137,
+      "checkpoint_id": "supervision_base-s404-t0-aa5327c3ce",
+      "checkpoint_sha256": "aa5327c3ceb9e390888a9826bf5329a6c843015720a94af37a4887be1bccbdea",
+      "observation": {
+        "state_bits_lsb_first": [
+          1,
+          1,
+          1
+        ],
+        "state_uint3": 7,
+        "input_bits_inc_dec_rst": [
+          1,
+          0,
+          0
+        ],
+        "active_command": "INC"
+      },
+      "noisy_logged_label": {
+        "bits_lsb_first": [
+          1,
+          0,
+          0
+        ],
+        "uint3": 1
+      },
+      "model_prediction": {
+        "continuous": [
+          0.074,
+          0.222,
+          0.113
+        ],
+        "thresholded_bits": [
+          0,
+          0,
+          0
+        ]
+      },
+      "priority_score": 0.2026,
+      "uncertainty_score": 0.1362,
+      "disagreement_score": 0.0038,
+      "auto_judgement": "suspect_label_glitch",
+      "auto_rating": 0.5796
+    },
+    {
+      "event_id": "evt-s404-03-i280",
+      "dataset_index": 280,
+      "checkpoint_id": "supervision_base-s404-t0-aa5327c3ce",
+      "checkpoint_sha256": "aa5327c3ceb9e390888a9826bf5329a6c843015720a94af37a4887be1bccbdea",
+      "observation": {
+        "state_bits_lsb_first": [
+          1,
+          1,
+          1
+        ],
+        "state_uint3": 7,
+        "input_bits_inc_dec_rst": [
+          1,
+          0,
+          0
+        ],
+        "active_command": "INC"
+      },
+      "noisy_logged_label": {
+        "bits_lsb_first": [
+          1,
+          0,
+          0
+        ],
+        "uint3": 1
+      },
+      "model_prediction": {
+        "continuous": [
+          0.074,
+          0.222,
+          0.113
+        ],
+        "thresholded_bits": [
+          0,
+          0,
+          0
+        ]
+      },
+      "priority_score": 0.2026,
+      "uncertainty_score": 0.1362,
+      "disagreement_score": 0.0038,
+      "auto_judgement": "suspect_label_glitch",
+      "auto_rating": 0.5796
+    },
+    {
+      "event_id": "evt-s404-04-i88",
+      "dataset_index": 88,
+      "checkpoint_id": "supervision_base-s404-t0-aa5327c3ce",
+      "checkpoint_sha256": "aa5327c3ceb9e390888a9826bf5329a6c843015720a94af37a4887be1bccbdea",
+      "observation": {
+        "state_bits_lsb_first": [
+          1,
+          1,
+          1
+        ],
+        "state_uint3": 7,
+        "input_bits_inc_dec_rst": [
+          1,
+          0,
+          0
+        ],
+        "active_command": "INC"
+      },
+      "noisy_logged_label": {
+        "bits_lsb_first": [
+          0,
+          0,
+          1
+        ],
+        "uint3": 4
+      },
+      "model_prediction": {
+        "continuous": [
+          0.074,
+          0.222,
+          0.113
+        ],
+        "thresholded_bits": [
+          0,
+          0,
+          0
+        ]
+      },
+      "priority_score": 0.1934,
+      "uncertainty_score": 0.1362,
+      "disagreement_score": 0.0038,
+      "auto_judgement": "suspect_label_glitch",
+      "auto_rating": 0.6058
+    },
+    {
+      "event_id": "evt-s404-05-i270",
+      "dataset_index": 270,
+      "checkpoint_id": "supervision_base-s404-t0-aa5327c3ce",
+      "checkpoint_sha256": "aa5327c3ceb9e390888a9826bf5329a6c843015720a94af37a4887be1bccbdea",
+      "observation": {
+        "state_bits_lsb_first": [
+          1,
+          1,
+          1
+        ],
+        "state_uint3": 7,
+        "input_bits_inc_dec_rst": [
+          1,
+          0,
+          0
+        ],
+        "active_command": "INC"
+      },
+      "noisy_logged_label": {
+        "bits_lsb_first": [
+          0,
+          0,
+          1
+        ],
+        "uint3": 4
+      },
+      "model_prediction": {
+        "continuous": [
+          0.074,
+          0.222,
+          0.113
+        ],
+        "thresholded_bits": [
+          0,
+          0,
+          0
+        ]
+      },
+      "priority_score": 0.1934,
+      "uncertainty_score": 0.1362,
+      "disagreement_score": 0.0038,
+      "auto_judgement": "suspect_label_glitch",
+      "auto_rating": 0.6058
+    },
+    {
+      "event_id": "evt-s404-06-i244",
+      "dataset_index": 244,
+      "checkpoint_id": "supervision_base-s404-t0-aa5327c3ce",
+      "checkpoint_sha256": "aa5327c3ceb9e390888a9826bf5329a6c843015720a94af37a4887be1bccbdea",
+      "observation": {
+        "state_bits_lsb_first": [
+          1,
+          1,
+          1
+        ],
+        "state_uint3": 7,
+        "input_bits_inc_dec_rst": [
+          1,
+          0,
+          0
+        ],
+        "active_command": "INC"
+      },
+      "noisy_logged_label": {
+        "bits_lsb_first": [
+          0,
+          0,
+          1
+        ],
+        "uint3": 4
+      },
+      "model_prediction": {
+        "continuous": [
+          0.074,
+          0.222,
+          0.113
+        ],
+        "thresholded_bits": [
+          0,
+          0,
+          0
+        ]
+      },
+      "priority_score": 0.1934,
+      "uncertainty_score": 0.1362,
+      "disagreement_score": 0.0038,
+      "auto_judgement": "suspect_label_glitch",
+      "auto_rating": 0.6058
+    },
+    {
+      "event_id": "evt-s404-07-i168",
+      "dataset_index": 168,
+      "checkpoint_id": "supervision_base-s404-t0-aa5327c3ce",
+      "checkpoint_sha256": "aa5327c3ceb9e390888a9826bf5329a6c843015720a94af37a4887be1bccbdea",
+      "observation": {
+        "state_bits_lsb_first": [
+          1,
+          1,
+          0
+        ],
+        "state_uint3": 3,
+        "input_bits_inc_dec_rst": [
+          0,
+          1,
+          0
+        ],
+        "active_command": "DEC"
+      },
+      "noisy_logged_label": {
+        "bits_lsb_first": [
+          0,
+          1,
+          1
+        ],
+        "uint3": 6
+      },
+      "model_prediction": {
+        "continuous": [
+          0.126,
+          0.874,
+          0.126
+        ],
+        "thresholded_bits": [
+          0,
+          1,
+          0
+        ]
+      },
+      "priority_score": 0.1851,
+      "uncertainty_score": 0.1262,
+      "disagreement_score": 0.0127,
+      "auto_judgement": "suspect_label_glitch",
+      "auto_rating": 0.6243
+    }
+  ]
+}

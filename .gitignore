@@ -1,0 +1,23 @@
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Large models, checkpoints, and externally acquired datasets (outside normal Git history)
+checkpoints/*.pt
+checkpoints/*.npz
+checkpoints/*.bin
+datasets/external/*
+!datasets/external/.gitkeep
+
+# Temporary / OS files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak

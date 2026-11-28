@@ -1,0 +1,54 @@
+{
+  "stage": "primary",
+  "protocol_version": "1.0.0-frozen-pre-primary",
+  "seeds": [101, 202, 303, 404, 505],
+  "sealed_seed_offset": 9000,
+  "budgets": {
+    "max_wall_seconds": 720.0,
+    "max_ram_mb": 2048.0,
+    "max_disk_mb": 50.0,
+    "torch_threads": 4,
+    "supervision_max_events": 16
+  },
+  "mode_a": {
+    "train_trajectories": 28,
+    "train_steps": 64,
+    "eval_steps": 128,
+    "long_eval_steps": 256,
+    "host_width": 80,
+    "gru_hidden": 48,
+    "gru_epochs": 24
+  },
+  "nvm": {
+    "train_programs": 72,
+    "eval_unseen_programs": 30,
+    "max_steps": 36,
+    "long_max_steps": 96,
+    "learned_width": 160,
+    "max_recursion_depth": 2
+  },
+  "mode_b": {
+    "host_cells": 96,
+    "native_reserve": 16,
+    "rollout_steps": 128,
+    "concurrent_vms": [1, 2, 3, 4],
+    "corruption_sigma": 0.5
+  },
+  "connectome": {
+    "include_larva_full": true,
+    "include_scale_benchmarks": true,
+    "flywire_scale_nodes": 139255,
+    "rollout_steps": 128,
+    "latent_k": 16,
+    "host_width": 96
+  },
+  "mode_c": {
+    "host_hidden": 32,
+    "aux_hidden": 32,
+    "episodes_train": 56,
+    "episodes_eval": 28,
+    "seq_len": 32,
+    "delays": [0, 1, 2, 4],
+    "noise_levels": [0.0, 0.15, 0.35]
+  }
+}

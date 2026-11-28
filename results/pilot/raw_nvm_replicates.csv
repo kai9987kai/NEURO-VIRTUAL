@@ -1,0 +1,16 @@
+seed,split,compiled_circuit_step_acc,learned_emulator_step_acc,hybrid_vm_step_acc
+41,seen_programs,1.0,0.003125,0.139063
+41,unseen_programs,1.0,0.001563,0.067187
+41,longer_horizon_unseen,1.0,0.000694,0.029861
+41,ood_initial_unseen,1.0,0.0,0.082812
+41,mid_run_corruption_ecc,1.0,0.001563,0.067187
+42,seen_programs,1.0,0.0,0.135937
+42,unseen_programs,1.0,0.003125,0.059375
+42,longer_horizon_unseen,1.0,0.001389,0.026389
+42,ood_initial_unseen,1.0,0.0,0.082812
+42,mid_run_corruption_ecc,1.0,0.003125,0.059375
+43,seen_programs,1.0,0.0,0.151562
+43,unseen_programs,1.0,0.0,0.054688
+43,longer_horizon_unseen,1.0,0.0,0.024306
+43,ood_initial_unseen,1.0,0.0,0.06875
+43,mid_run_corruption_ecc,1.0,0.0,0.054688

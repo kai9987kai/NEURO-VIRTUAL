@@ -1,0 +1,64 @@
+{
+  "batch_id": "batch-s505-5686d40d",
+  "seed": 505,
+  "genuine_ai_reviewed": true,
+  "supervisor_id": "Antigravity-Direct-Review",
+  "decisions": [
+    {
+      "event_id": "evt-s505-00-i75",
+      "supervisor_decision": "bounded_edit",
+      "ai_supervisor_rating": 0.98,
+      "proposed_target_bits": [0, 1, 1],
+      "rationale": "State 5 ([1,0,1]) under INC ([1,0,0]) yields 6 ([0,1,1]); logged [0,0,1] (4) dropped b1."
+    },
+    {
+      "event_id": "evt-s505-01-i89",
+      "supervisor_decision": "demonstrate",
+      "ai_supervisor_rating": 0.99,
+      "proposed_target_bits": [1, 1, 1],
+      "rationale": "Underflow wraparound: state 0 ([0,0,0]) under DEC ([0,1,0]) wraps mod 8 to 7 ([1,1,1]); logged [1,1,0] (3) dropped b2."
+    },
+    {
+      "event_id": "evt-s505-02-i83",
+      "supervisor_decision": "relabel",
+      "ai_supervisor_rating": 0.98,
+      "proposed_target_bits": [0, 1, 1],
+      "rationale": "State 5 ([1,0,1]) under INC yields 6 ([0,1,1]); logged [0,1,0] (2) dropped b2."
+    },
+    {
+      "event_id": "evt-s505-03-i108",
+      "supervisor_decision": "relabel",
+      "ai_supervisor_rating": 0.98,
+      "proposed_target_bits": [0, 1, 1],
+      "rationale": "Duplicate corrupted INC from state 5 ([1,0,1]) -> relabel [0,1,0] to [0,1,1]."
+    },
+    {
+      "event_id": "evt-s505-04-i52",
+      "supervisor_decision": "demonstrate",
+      "ai_supervisor_rating": 0.98,
+      "proposed_target_bits": [0, 0, 0],
+      "rationale": "State 1 ([1,0,0]) under DEC ([0,1,0]) yields 0 ([0,0,0]); logged [0,1,0] (2) flipped b1."
+    },
+    {
+      "event_id": "evt-s505-05-i317",
+      "supervisor_decision": "bounded_edit",
+      "ai_supervisor_rating": 0.98,
+      "proposed_target_bits": [0, 0, 0],
+      "rationale": "State 1 ([1,0,0]) under DEC yields 0 ([0,0,0]); logged [0,0,1] (4) flipped b2."
+    },
+    {
+      "event_id": "evt-s505-06-i50",
+      "supervisor_decision": "relabel",
+      "ai_supervisor_rating": 0.99,
+      "proposed_target_bits": [0, 0, 0],
+      "rationale": "RESET ([0,0,1]) from state 5 ([1,0,1]) clears counter to [0,0,0]; logged [0,1,0] (2)."
+    },
+    {
+      "event_id": "evt-s505-07-i313",
+      "supervisor_decision": "relabel",
+      "ai_supervisor_rating": 0.99,
+      "proposed_target_bits": [0, 0, 0],
+      "rationale": "RESET ([0,0,1]) from state 5 ([1,0,1]) clears counter to [0,0,0]; logged [1,0,0] (1)."
+    }
+  ]
+}

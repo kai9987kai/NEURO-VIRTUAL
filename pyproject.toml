@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neuro-virtual"
+version = "0.1.0"
+description = "NEURO-VIRTUAL: Cognitive Substrate Virtualisation and Nested Neural Computation Research Laboratory"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "NEURO-VIRTUAL Research Laboratory" }
+]
+dependencies = [
+    "numpy>=2.0.0",
+    "scipy>=1.13.0",
+    "torch>=2.4.0",
+    "matplotlib>=3.9.0",
+    "networkx>=3.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+neuro-virtual = "neuro_virtual.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

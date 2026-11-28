@@ -1,0 +1,11 @@
+seed,split,compiled_circuit_step_acc,learned_emulator_step_acc,hybrid_vm_step_acc
+11,seen_programs,1.0,0.0,0.076389
+11,unseen_programs,1.0,0.0,0.052083
+11,longer_horizon_unseen,1.0,0.0,0.026042
+11,ood_initial_unseen,1.0,0.0,0.0625
+11,mid_run_corruption_ecc,1.0,0.0,0.052083
+22,seen_programs,1.0,0.0,0.104167
+22,unseen_programs,1.0,0.0,0.0625
+22,longer_horizon_unseen,1.0,0.0,0.03125
+22,ood_initial_unseen,1.0,0.0,0.003472
+22,mid_run_corruption_ecc,1.0,0.0,0.0625

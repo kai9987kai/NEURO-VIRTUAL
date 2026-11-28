@@ -1,0 +1,64 @@
+{
+  "batch_id": "batch-s303-3a38fd19",
+  "seed": 303,
+  "genuine_ai_reviewed": true,
+  "supervisor_id": "Antigravity-Direct-Review",
+  "decisions": [
+    {
+      "event_id": "evt-s303-00-i255",
+      "supervisor_decision": "demonstrate",
+      "ai_supervisor_rating": 0.98,
+      "proposed_target_bits": [0, 1, 1],
+      "rationale": "State 5 ([1,0,1]) under INC ([1,0,0]) yields 6 ([0,1,1]); logged [1,1,1] (7) has b0 stuck at 1."
+    },
+    {
+      "event_id": "evt-s303-01-i84",
+      "supervisor_decision": "bounded_edit",
+      "ai_supervisor_rating": 0.98,
+      "proposed_target_bits": [0, 1, 1],
+      "rationale": "State 5 ([1,0,1]) under INC yields 6 ([0,1,1]); bounded 1-bit edit clears b0."
+    },
+    {
+      "event_id": "evt-s303-02-i284",
+      "supervisor_decision": "bounded_edit",
+      "ai_supervisor_rating": 0.98,
+      "proposed_target_bits": [0, 1, 1],
+      "rationale": "State 5 ([1,0,1]) under INC yields 6 ([0,1,1]); logged [0,1,0] (2) dropped b2."
+    },
+    {
+      "event_id": "evt-s303-03-i25",
+      "supervisor_decision": "relabel",
+      "ai_supervisor_rating": 0.98,
+      "proposed_target_bits": [0, 1, 1],
+      "rationale": "State 5 ([1,0,1]) under INC yields 6 ([0,1,1]); relabelling corrupted [0,1,0]."
+    },
+    {
+      "event_id": "evt-s303-04-i95",
+      "supervisor_decision": "relabel",
+      "ai_supervisor_rating": 0.98,
+      "proposed_target_bits": [0, 1, 1],
+      "rationale": "State 5 ([1,0,1]) under INC yields 6 ([0,1,1]); relabelling corrupted [0,1,0]."
+    },
+    {
+      "event_id": "evt-s303-05-i335",
+      "supervisor_decision": "relabel",
+      "ai_supervisor_rating": 0.98,
+      "proposed_target_bits": [0, 1, 1],
+      "rationale": "State 5 ([1,0,1]) under INC yields 6 ([0,1,1]); relabelling corrupted [0,1,0]."
+    },
+    {
+      "event_id": "evt-s303-06-i380",
+      "supervisor_decision": "relabel",
+      "ai_supervisor_rating": 0.98,
+      "proposed_target_bits": [0, 1, 1],
+      "rationale": "State 5 ([1,0,1]) under INC yields 6 ([0,1,1]); relabelling corrupted [0,1,0]."
+    },
+    {
+      "event_id": "evt-s303-07-i304",
+      "supervisor_decision": "bounded_edit",
+      "ai_supervisor_rating": 0.98,
+      "proposed_target_bits": [0, 1, 1],
+      "rationale": "State 5 ([1,0,1]) under INC yields 6 ([0,1,1]); logged [0,0,1] (4) dropped b1."
+    }
+  ]
+}

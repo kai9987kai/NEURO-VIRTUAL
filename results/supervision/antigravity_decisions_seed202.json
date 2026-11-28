@@ -1,0 +1,64 @@
+{
+  "batch_id": "batch-s202-34129c9b",
+  "seed": 202,
+  "genuine_ai_reviewed": true,
+  "supervisor_id": "Antigravity-Direct-Review",
+  "decisions": [
+    {
+      "event_id": "evt-s202-00-i10",
+      "supervisor_decision": "bounded_edit",
+      "ai_supervisor_rating": 0.98,
+      "proposed_target_bits": [0, 1, 0],
+      "rationale": "State 3 ([1,1,0]) under DEC ([0,1,0]) yields 2 ([0,1,0]); logged [0,1,1] (6) has a single-bit b2 flip."
+    },
+    {
+      "event_id": "evt-s202-01-i238",
+      "supervisor_decision": "demonstrate",
+      "ai_supervisor_rating": 0.98,
+      "proposed_target_bits": [0, 1, 0],
+      "rationale": "State 3 ([1,1,0]) under DEC yields 2 ([0,1,0]); logged [0,0,0] (0) dropped b1."
+    },
+    {
+      "event_id": "evt-s202-02-i336",
+      "supervisor_decision": "bounded_edit",
+      "ai_supervisor_rating": 0.98,
+      "proposed_target_bits": [0, 1, 0],
+      "rationale": "State 1 ([1,0,0]) under INC ([1,0,0]) yields 2 ([0,1,0]); logged [0,1,1] (6) flipped b2."
+    },
+    {
+      "event_id": "evt-s202-03-i236",
+      "supervisor_decision": "relabel",
+      "ai_supervisor_rating": 0.98,
+      "proposed_target_bits": [0, 1, 0],
+      "rationale": "Repeated corrupted INC at state 1 ([1,0,0]) -> logged [0,1,1]; relabel to [0,1,0] (2)."
+    },
+    {
+      "event_id": "evt-s202-04-i7",
+      "supervisor_decision": "relabel",
+      "ai_supervisor_rating": 0.98,
+      "proposed_target_bits": [0, 1, 0],
+      "rationale": "Third corrupted INC at state 1 ([1,0,0]) -> logged [0,1,1]; relabel to [0,1,0] (2)."
+    },
+    {
+      "event_id": "evt-s202-05-i123",
+      "supervisor_decision": "demonstrate",
+      "ai_supervisor_rating": 0.99,
+      "proposed_target_bits": [0, 1, 0],
+      "rationale": "State 2 ([0,1,0]) under HOLD ([0,0,0]) must remain [0,1,0]; logged [0,1,1] (6) has b2=1 glitch."
+    },
+    {
+      "event_id": "evt-s202-06-i64",
+      "supervisor_decision": "bounded_edit",
+      "ai_supervisor_rating": 0.97,
+      "proposed_target_bits": [0, 1, 0],
+      "rationale": "State 1 ([1,0,0]) under INC yields 2 ([0,1,0]); logged [1,1,0] (3) failed to carry-clear b0."
+    },
+    {
+      "event_id": "evt-s202-07-i73",
+      "supervisor_decision": "relabel",
+      "ai_supervisor_rating": 0.97,
+      "proposed_target_bits": [0, 1, 0],
+      "rationale": "Duplicate corrupted INC at state 1 ([1,0,0]) -> logged [1,1,0]; relabel to [0,1,0] (2)."
+    }
+  ]
+}

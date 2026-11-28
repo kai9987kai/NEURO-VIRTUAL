@@ -1,0 +1,64 @@
+{
+  "batch_id": "batch-s404-aa5327c3",
+  "seed": 404,
+  "genuine_ai_reviewed": true,
+  "supervisor_id": "Antigravity-Direct-Review",
+  "decisions": [
+    {
+      "event_id": "evt-s404-00-i142",
+      "supervisor_decision": "demonstrate",
+      "ai_supervisor_rating": 0.99,
+      "proposed_target_bits": [1, 1, 1],
+      "rationale": "State 7 ([1,1,1]) under HOLD ([0,0,0]) must persist at [1,1,1]; logged [0,1,1] (6) dropped b0."
+    },
+    {
+      "event_id": "evt-s404-01-i297",
+      "supervisor_decision": "bounded_edit",
+      "ai_supervisor_rating": 0.99,
+      "proposed_target_bits": [1, 1, 1],
+      "rationale": "State 7 ([1,1,1]) under HOLD must persist at [1,1,1]; bounded 1-bit edit restores b1=1."
+    },
+    {
+      "event_id": "evt-s404-02-i137",
+      "supervisor_decision": "demonstrate",
+      "ai_supervisor_rating": 0.99,
+      "proposed_target_bits": [0, 0, 0],
+      "rationale": "Wraparound rollover: state 7 ([1,1,1]) under INC ([1,0,0]) wraps mod 8 to 0 ([0,0,0]); logged [1,0,0] retained b0."
+    },
+    {
+      "event_id": "evt-s404-03-i280",
+      "supervisor_decision": "relabel",
+      "ai_supervisor_rating": 0.99,
+      "proposed_target_bits": [0, 0, 0],
+      "rationale": "Second corrupted 7+1 mod 8 wraparound -> relabel [1,0,0] to [0,0,0]."
+    },
+    {
+      "event_id": "evt-s404-04-i88",
+      "supervisor_decision": "bounded_edit",
+      "ai_supervisor_rating": 0.99,
+      "proposed_target_bits": [0, 0, 0],
+      "rationale": "State 7 ([1,1,1]) under INC wraps to 0 ([0,0,0]); logged [0,0,1] (4) had b2=1 stuck."
+    },
+    {
+      "event_id": "evt-s404-05-i270",
+      "supervisor_decision": "relabel",
+      "ai_supervisor_rating": 0.99,
+      "proposed_target_bits": [0, 0, 0],
+      "rationale": "Repeated corrupted 7->0 wraparound ([0,0,1]); relabel to [0,0,0]."
+    },
+    {
+      "event_id": "evt-s404-06-i244",
+      "supervisor_decision": "relabel",
+      "ai_supervisor_rating": 0.99,
+      "proposed_target_bits": [0, 0, 0],
+      "rationale": "Third corrupted 7->0 wraparound ([0,0,1]); relabel to [0,0,0]."
+    },
+    {
+      "event_id": "evt-s404-07-i168",
+      "supervisor_decision": "bounded_edit",
+      "ai_supervisor_rating": 0.98,
+      "proposed_target_bits": [0, 1, 0],
+      "rationale": "State 3 ([1,1,0]) under DEC ([0,1,0]) yields 2 ([0,1,0]); logged [0,1,1] (6) flipped b2."
+    }
+  ]
+}

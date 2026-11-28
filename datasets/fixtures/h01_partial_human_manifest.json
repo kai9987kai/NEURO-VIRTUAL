@@ -1,0 +1,8 @@
+{
+  "dataset_id": "h01_temporal_cortex_fragment_meta",
+  "resolution_scope": "nanoscale_cortical_fragment_em",
+  "declared_units": 57000,
+  "volume_mm3": 1.0,
+  "terms_accepted": true,
+  "citation": "Shapson-Coe et al. (2024). Science 384, eadk4858. https://doi.org/10.1126/science.adk4858"
+}

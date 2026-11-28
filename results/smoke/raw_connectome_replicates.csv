@@ -1,0 +1,7 @@
+seed,connectome,n_neurons,n_edges,pca_var_retained,full_micro_r2,full_behav_r2,comp_micro_r2,comp_behav_r2,distilled_micro_r2,distilled_behav_r2
+11,tier1_microcircuit_12n,12,47,0.999663,0.984129,0.966294,0.985474,0.96715,0.932935,0.922307
+11,tier2a_drosophila_larva_mb_core_76n,76,773,0.995013,0.979542,0.900207,0.969714,0.92368,0.839857,0.764924
+11,tier2b_drosophila_larva_mb_recurrent,238,4851,0.995319,0.99439,0.994648,0.99062,0.969524,0.981163,0.986352
+22,tier1_microcircuit_12n,12,47,0.99969,0.993246,0.990138,0.993725,0.991432,0.94035,0.953614
+22,tier2a_drosophila_larva_mb_core_76n,76,773,0.995821,0.986377,0.988541,0.986574,0.988082,0.896835,0.938255
+22,tier2b_drosophila_larva_mb_recurrent,238,4851,0.995538,0.996989,0.988421,0.99386,0.954539,0.981391,0.841616

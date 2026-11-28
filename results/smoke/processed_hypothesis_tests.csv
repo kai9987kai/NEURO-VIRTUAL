@@ -1,0 +1,16 @@
+task,comparison,n_pairs,mean_a,mean_b,mean_diff,ci95_lo,ci95_hi,hedges_g,p_paired_t,p_holm_adjusted,p_exact_sign_perm,candidate_breakthrough_flag
+T1_working_memory_alu,C6_shared_plasticity - C2_matched_monolith,2,0.149868,0.22809,-0.078221,-0.089575,-0.066868,-0.0,0.09176388,1.0,0.5,False
+T1_working_memory_alu,C5_learned_bidirectional - C2_matched_monolith,2,0.149868,0.22809,-0.078221,-0.089575,-0.066868,-0.0,0.09176388,1.0,0.5,False
+T1_working_memory_alu,C5_learned_bidirectional - C4_fixed_two_network,2,0.149868,0.222092,-0.072223,-0.163931,0.019485,-0.0,0.57531509,1.0,1.0,False
+T1_working_memory_alu,C5_learned_bidirectional - C1_isolated_host,2,0.149868,0.170889,-0.02102,-0.103361,0.06132,-0.0,0.84087804,1.0,1.0,False
+T1_working_memory_alu,C7_compressed_virtual_emulator - C1_isolated_host,2,0.225113,0.170889,0.054224,0.048824,0.059625,0.0,0.06319767,0.94796501,0.5,False
+T2_spatial_path_integration,C6_shared_plasticity - C2_matched_monolith,2,0.475077,0.235869,0.239208,0.198888,0.279529,0.0,0.10630792,1.0,0.5,False
+T2_spatial_path_integration,C5_learned_bidirectional - C2_matched_monolith,2,0.475077,0.235869,0.239208,0.198888,0.279529,0.0,0.10630792,1.0,0.5,False
+T2_spatial_path_integration,C5_learned_bidirectional - C4_fixed_two_network,2,0.475077,0.494193,-0.019116,-0.036371,-0.001861,-0.0,0.46746319,1.0,0.5,False
+T2_spatial_path_integration,C5_learned_bidirectional - C1_isolated_host,2,0.475077,0.119855,0.355222,0.193681,0.516764,0.0,0.27171324,1.0,0.5,False
+T2_spatial_path_integration,C7_compressed_virtual_emulator - C1_isolated_host,2,0.381825,0.119855,0.261971,0.129766,0.394175,0.0,0.29753264,1.0,0.5,False
+T3_nonstationary_adaptation,C6_shared_plasticity - C2_matched_monolith,2,0.533808,0.508017,0.025791,-0.058776,0.110357,0.0,0.81155106,1.0,1.0,False
+T3_nonstationary_adaptation,C5_learned_bidirectional - C2_matched_monolith,2,0.496287,0.508017,-0.01173,-0.09405,0.07059,-0.0,0.90989337,1.0,1.0,False
+T3_nonstationary_adaptation,C5_learned_bidirectional - C4_fixed_two_network,2,0.496287,0.439728,0.056559,-0.02068,0.133799,0.0,0.59762433,1.0,1.0,False
+T3_nonstationary_adaptation,C5_learned_bidirectional - C1_isolated_host,2,0.496287,0.54261,-0.046322,-0.061226,-0.031419,-0.0,0.19816471,1.0,0.5,False
+T3_nonstationary_adaptation,C7_compressed_virtual_emulator - C1_isolated_host,2,0.504432,0.54261,-0.038178,-0.054708,-0.021648,-0.0,0.26012913,1.0,0.5,False

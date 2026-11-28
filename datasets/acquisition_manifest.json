@@ -1,0 +1,29 @@
+{
+  "source_repo": "kai9987kai/SYNAPSE-ATLAS@8d82b52c8c9f60fa708e2dd15ed8868e36a7d94d",
+  "files": {
+    "larva-license": {
+      "path": "datasets\\fixtures\\larva-LICENSE.txt",
+      "bytes": 1120,
+      "sha256": "eafa6585c8e7a3f99fc62ce108d069ecf422c769a78fb980009505bafd14ddb9",
+      "license": "MIT"
+    },
+    "larva-mb-core": {
+      "path": "datasets\\fixtures\\larva-mb-core.json",
+      "bytes": 30579,
+      "sha256": "588143d7d0fb06d881e141485112d426cd14215e4712802d210869641bdd835c",
+      "license": "MIT + CC-BY-4.0"
+    },
+    "larva-mb-recurrent": {
+      "path": "datasets\\external\\larva-mb-recurrent.json",
+      "bytes": 154603,
+      "sha256": "3f5b474d4a565185cd0c9578990eacb52d0ef888ef7fc08865469664e6bb4ee1",
+      "license": "MIT + CC-BY-4.0"
+    },
+    "larva-full": {
+      "path": "datasets\\external\\larva-full.json",
+      "bytes": 3196472,
+      "sha256": "99757188cd2a85c34e9175ec5de6db66173cc8a147ef5fe1067d38eb02126c3d",
+      "license": "MIT + CC-BY-4.0"
+    }
+  }
+}

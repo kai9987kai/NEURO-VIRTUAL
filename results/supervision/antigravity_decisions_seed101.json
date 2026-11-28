@@ -1,0 +1,64 @@
+{
+  "batch_id": "batch-s101-6ef046fc",
+  "seed": 101,
+  "genuine_ai_reviewed": true,
+  "supervisor_id": "Antigravity-Direct-Review",
+  "decisions": [
+    {
+      "event_id": "evt-s101-00-i33",
+      "supervisor_decision": "demonstrate",
+      "ai_supervisor_rating": 0.98,
+      "proposed_target_bits": [0, 0, 1],
+      "rationale": "State 4 ([0,0,1]) under HOLD ([0,0,0]) must persist at 4 ([0,0,1]); logged [0,1,1] (6) has a b1 bit-flip glitch."
+    },
+    {
+      "event_id": "evt-s101-01-i261",
+      "supervisor_decision": "bounded_edit",
+      "ai_supervisor_rating": 0.98,
+      "proposed_target_bits": [0, 0, 1],
+      "rationale": "State 4 ([0,0,1]) under HOLD cannot clear to [0,0,0] without RESET; bounded 1-bit edit restores b2=1."
+    },
+    {
+      "event_id": "evt-s101-02-i12",
+      "supervisor_decision": "demonstrate",
+      "ai_supervisor_rating": 0.99,
+      "proposed_target_bits": [0, 0, 0],
+      "rationale": "RESET ([0,0,1]) from state 3 ([1,1,0]) deterministically zeroes all counter bits to [0,0,0]; logged [1,0,0] retained b0=1."
+    },
+    {
+      "event_id": "evt-s101-03-i274",
+      "supervisor_decision": "relabel",
+      "ai_supervisor_rating": 0.99,
+      "proposed_target_bits": [0, 0, 0],
+      "rationale": "RESET ([0,0,1]) from state 3 ([1,1,0]) must yield [0,0,0]; logged [0,0,1] (4) had a spurious b2=1 glitch."
+    },
+    {
+      "event_id": "evt-s101-04-i332",
+      "supervisor_decision": "bounded_edit",
+      "ai_supervisor_rating": 0.97,
+      "proposed_target_bits": [0, 1, 1],
+      "rationale": "DEC ([0,1,0]) from state 7 ([1,1,1]) yields 6 ([0,1,1]); logged [0,0,1] (4) dropped b1."
+    },
+    {
+      "event_id": "evt-s101-05-i71",
+      "supervisor_decision": "relabel",
+      "ai_supervisor_rating": 0.97,
+      "proposed_target_bits": [0, 1, 1],
+      "rationale": "INC ([1,0,0]) from state 5 ([1,0,1]) yields 6 ([0,1,1]); logged [0,0,1] (4) dropped b1."
+    },
+    {
+      "event_id": "evt-s101-06-i19",
+      "supervisor_decision": "relabel",
+      "ai_supervisor_rating": 0.97,
+      "proposed_target_bits": [0, 1, 1],
+      "rationale": "Second corrupted INC transition from state 5 ([1,0,1]) -> logged [0,0,1]; relabelling to [0,1,1] removes systematic bias."
+    },
+    {
+      "event_id": "evt-s101-07-i39",
+      "supervisor_decision": "accept",
+      "ai_supervisor_rating": 1.0,
+      "proposed_target_bits": [0, 0, 1],
+      "rationale": "Logged label [0,0,1] (4) for state 4 under HOLD is genuinely clean; high model uncertainty was induced by glitches in i33 and i261."
+    }
+  ]
+}
